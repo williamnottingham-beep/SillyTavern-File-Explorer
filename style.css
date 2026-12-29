@@ -784,3 +784,18 @@
         display: none;
     }
 }
+
+/* Top Bar Button */
+#stfe-top-drawer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#stfe-top-btn {
+    cursor: pointer;
+}
+
+#stfe-top-btn::after {
+    content: "Explorer" !important;
+}
