@@ -2372,10 +2372,11 @@ export function closeExplorer() {
 
 function syncTopBarButton() {
     const settings = getSettings();
-    const existing = document.getElementById('stfe-top-btn');
+    const existing = document.getElementById('stfe-top-drawer');
 
     if (!settings.showTopBarButton) {
         existing?.remove();
+        document.getElementById('stfe-top-btn')?.remove();
         return;
     }
 
@@ -2384,13 +2385,30 @@ function syncTopBarButton() {
     const holder = document.getElementById('top-settings-holder');
     if (!holder) return;
 
+    const drawer = document.createElement('div');
+    drawer.id = 'stfe-top-drawer';
+    drawer.className = 'drawer';
+
+    const toggle = document.createElement('div');
+    toggle.className = 'drawer-toggle';
+    toggle.title = 'Open File Explorer';
+
     const btn = document.createElement('div');
     btn.id = 'stfe-top-btn';
-    btn.className = 'drawer-toggle drawer-icon fa-solid fa-folder-open fa-fw interactable';
+    btn.className = 'drawer-icon fa-solid fa-folder-open fa-fw closedIcon interactable';
     btn.title = 'Open File Explorer';
     btn.tabIndex = 0;
-    btn.addEventListener('click', () => openExplorer());
-    holder.appendChild(btn);
+    btn.setAttribute('aria-label', 'Open File Explorer');
+
+    toggle.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openExplorer();
+    });
+
+    toggle.appendChild(btn);
+    drawer.appendChild(toggle);
+    holder.appendChild(drawer);
 }
 
 function mountExtensionSettings() {
