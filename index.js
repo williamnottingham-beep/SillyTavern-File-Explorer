@@ -2370,11 +2370,15 @@ export function closeExplorer() {
     state.isOpen = false;
 }
 
+let topBarObserver = null;
+
 function syncTopBarButton() {
     const settings = getSettings();
     const existing = document.getElementById('stfe-top-drawer');
 
     if (!settings.showTopBarButton) {
+        topBarObserver?.disconnect();
+        topBarObserver = null;
         existing?.remove();
         document.getElementById('stfe-top-btn')?.remove();
         return;
@@ -2406,9 +2410,24 @@ function syncTopBarButton() {
         openExplorer();
     });
 
+    const fixLabel = () => {
+        const walker = document.createTreeWalker(drawer, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+            if (node.nodeValue && node.nodeValue.trim().toLowerCase() === 'world info') {
+                node.nodeValue = node.nodeValue.replace(/world info/i, 'Explorer');
+            }
+        }
+    };
+
+    topBarObserver?.disconnect();
+    topBarObserver = new MutationObserver(fixLabel);
+    topBarObserver.observe(drawer, { childList: true, subtree: true, characterData: true });
+
     toggle.appendChild(btn);
     drawer.appendChild(toggle);
     holder.appendChild(drawer);
+    fixLabel();
 }
 
 function mountExtensionSettings() {
