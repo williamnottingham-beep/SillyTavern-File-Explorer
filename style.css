@@ -795,11 +795,3 @@
 #stfe-top-btn {
     cursor: pointer;
 }
-
-#stfe-top-btn::after {
-    content: none !important;
-}
-
-#stfe-top-drawer .drawer-toggle::after {
-    content: "Explorer" !important;
-}
